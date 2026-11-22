@@ -1,0 +1,279 @@
+{
+  "analysis_title": "Napa-Sonoma Marshes Intertidal Mudflat Exposure Analysis (Dual-Gauge MSAVI Refined)",
+  "methodology": {
+    "spectral_indices": [
+      "MNDWI = (Green - SWIR) / (Green + SWIR) [Xu 2006]",
+      "MSAVI = (2*NIR + 1 - sqrt((2*NIR + 1)^2 - 8*(NIR - Red))) / 2 [Qi et al. 1994]"
+    ],
+    "hydrodynamic_stations": [
+      "NOAA Station 9414863 (Richmond / San Pablo Bay Entrance / Seaward Boundary)",
+      "NOAA Station 9415144 (Port Chicago / Suisun Bay / Delta Landward Boundary)"
+    ],
+    "spatial_interpolation_equation": "Napa_Water_Level = 0.55 * Richmond + 0.45 * Port_Chicago",
+    "topographic_dem": "NOAA 2025 1-ft LiDAR DEM (NAVD88 GEOID18)",
+    "jurisdictional_boundary": "CDFW ds3077 Napa-Sonoma Marshes Wildlife Area (100.02 km^2)"
+  },
+  "tide_range_evaluated_ft_navd88": {
+    "min_napa_observed": 2.959,
+    "max_napa_observed": 5.887,
+    "min_richmond_observed": 2.822,
+    "max_richmond_observed": 6.28,
+    "min_port_chicago_observed": 3.127,
+    "max_port_chicago_observed": 5.407,
+    "total_tidal_range_ft": 2.93
+  },
+  "mudflat_exposure_dynamics": {
+    "lowest_tide_exposure_acres": 1451.99,
+    "lowest_tide_water_level_napa_ft": 2.959,
+    "lowest_tide_observation_time": "2025-08-01 19:06",
+    "highest_tide_exposure_acres": 704.82,
+    "highest_tide_water_level_napa_ft": 5.887,
+    "highest_tide_observation_time": "2025-10-20 19:06",
+    "max_exposed_mudflat_delta_acres": 747.17,
+    "pct_mudflat_lost_at_high_tide": 51.5
+  },
+  "scene_exposure_curve": [
+    {
+      "scene_id": "20250801T184919_20250801T190325_T10SEH",
+      "acquisition_date": "2025-08-01",
+      "acquisition_time_utc": "2025-08-01T19:03:55.093000+00:00",
+      "tide_rank": 1,
+      "water_level_napa_interpolated_ft": 2.959,
+      "water_level_richmond_navd88_ft": 2.822,
+      "water_level_port_chicago_navd88_ft": 3.127,
+      "delta_head_ft": 0.305,
+      "water_level_mllw_ft": 6.079,
+      "tide_stage": "Flood (Rising)",
+      "tide_observation_time_utc": "2025-08-01 19:06",
+      "cloud_cover_percentage": 4.236598,
+      "areas": {
+        "exposed_mudflat_acres": 1451.99,
+        "exposed_mudflat_km2": 5.876,
+        "open_water_acres": 7512.02,
+        "open_water_km2": 30.4,
+        "shallow_water_edge_acres": 930.59,
+        "emergent_vegetation_acres": 5091.32
+      }
+    },
+    {
+      "scene_id": "20250811T184919_20250811T190222_T10SEH",
+      "acquisition_date": "2025-08-11",
+      "acquisition_time_utc": "2025-08-11T19:03:57.055000+00:00",
+      "tide_rank": 2,
+      "water_level_napa_interpolated_ft": 3.002,
+      "water_level_richmond_navd88_ft": 3.888,
+      "water_level_port_chicago_navd88_ft": 1.919,
+      "delta_head_ft": -1.969,
+      "water_level_mllw_ft": 6.122,
+      "tide_stage": "Flood (Rising)",
+      "tide_observation_time_utc": "2025-08-11 19:06",
+      "cloud_cover_percentage": 5.103818,
+      "areas": {
+        "exposed_mudflat_acres": 3064.75,
+        "exposed_mudflat_km2": 12.403,
+        "open_water_acres": 5627.99,
+        "open_water_km2": 22.776,
+        "shallow_water_edge_acres": 965.97,
+        "emergent_vegetation_acres": 4878.06
+      }
+    },
+    {
+      "scene_id": "20250816T184941_20250816T185949_T10SEH",
+      "acquisition_date": "2025-08-16",
+      "acquisition_time_utc": "2025-08-16T19:04:14.383000+00:00",
+      "tide_rank": 4,
+      "water_level_napa_interpolated_ft": 3.361,
+      "water_level_richmond_navd88_ft": 3.094,
+      "water_level_port_chicago_navd88_ft": 3.688,
+      "delta_head_ft": 0.594,
+      "water_level_mllw_ft": 6.481,
+      "tide_stage": "Steady",
+      "tide_observation_time_utc": "2025-08-16 19:06",
+      "cloud_cover_percentage": 9.934264,
+      "areas": {
+        "exposed_mudflat_acres": 1003.34,
+        "exposed_mudflat_km2": 4.06,
+        "open_water_acres": 7947.83,
+        "open_water_km2": 32.164,
+        "shallow_water_edge_acres": 522.85,
+        "emergent_vegetation_acres": 4729.98
+      }
+    },
+    {
+      "scene_id": "20250915T185031_20250915T185853_T10SEH",
+      "acquisition_date": "2025-09-15",
+      "acquisition_time_utc": "2025-09-15T19:04:08.123000+00:00",
+      "tide_rank": 8,
+      "water_level_napa_interpolated_ft": 4.337,
+      "water_level_richmond_navd88_ft": 3.94,
+      "water_level_port_chicago_navd88_ft": 4.823,
+      "delta_head_ft": 0.883,
+      "water_level_mllw_ft": 7.457,
+      "tide_stage": "Ebb (Falling)",
+      "tide_observation_time_utc": "2025-09-15 19:06",
+      "cloud_cover_percentage": 0.037541,
+      "areas": {
+        "exposed_mudflat_acres": 798.07,
+        "exposed_mudflat_km2": 3.23,
+        "open_water_acres": 8380.31,
+        "open_water_km2": 33.914,
+        "shallow_water_edge_acres": 370.1,
+        "emergent_vegetation_acres": 3993.19
+      }
+    },
+    {
+      "scene_id": "20250818T185831_20250818T185825_T10SEH",
+      "acquisition_date": "2025-08-18",
+      "acquisition_time_utc": "2025-08-18T19:04:08.506000+00:00",
+      "tide_rank": 10,
+      "water_level_napa_interpolated_ft": 4.543,
+      "water_level_richmond_navd88_ft": 4.255,
+      "water_level_port_chicago_navd88_ft": 4.895,
+      "delta_head_ft": 0.64,
+      "water_level_mllw_ft": 7.663,
+      "tide_stage": "Ebb (Falling)",
+      "tide_observation_time_utc": "2025-08-18 19:06",
+      "cloud_cover_percentage": 0.825744,
+      "areas": {
+        "exposed_mudflat_acres": 810.39,
+        "exposed_mudflat_km2": 3.28,
+        "open_water_acres": 8456.04,
+        "open_water_km2": 34.22,
+        "shallow_water_edge_acres": 388.15,
+        "emergent_vegetation_acres": 4711.68
+      }
+    },
+    {
+      "scene_id": "20250927T185831_20250927T185827_T10SEH",
+      "acquisition_date": "2025-09-27",
+      "acquisition_time_utc": "2025-09-27T19:04:10.434000+00:00",
+      "tide_rank": 13,
+      "water_level_napa_interpolated_ft": 4.634,
+      "water_level_richmond_navd88_ft": 4.941,
+      "water_level_port_chicago_navd88_ft": 4.259,
+      "delta_head_ft": -0.682,
+      "water_level_mllw_ft": 7.754,
+      "tide_stage": "Flood (Rising)",
+      "tide_observation_time_utc": "2025-09-27 19:06",
+      "cloud_cover_percentage": 9.652682,
+      "areas": {
+        "exposed_mudflat_acres": 1049.77,
+        "exposed_mudflat_km2": 4.248,
+        "open_water_acres": 7808.58,
+        "open_water_km2": 31.6,
+        "shallow_water_edge_acres": 537.65,
+        "emergent_vegetation_acres": 4055.8
+      }
+    },
+    {
+      "scene_id": "20250821T184919_20250821T190312_T10SEH",
+      "acquisition_date": "2025-08-21",
+      "acquisition_time_utc": "2025-08-21T19:03:57.139000+00:00",
+      "tide_rank": 16,
+      "water_level_napa_interpolated_ft": 4.759,
+      "water_level_richmond_navd88_ft": 5.236,
+      "water_level_port_chicago_navd88_ft": 4.176,
+      "delta_head_ft": -1.06,
+      "water_level_mllw_ft": 7.879,
+      "tide_stage": "Flood (Rising)",
+      "tide_observation_time_utc": "2025-08-21 19:06",
+      "cloud_cover_percentage": 9.069476,
+      "areas": {
+        "exposed_mudflat_acres": 992.73,
+        "exposed_mudflat_km2": 4.017,
+        "open_water_acres": 8144.72,
+        "open_water_km2": 32.961,
+        "shallow_water_edge_acres": 533.18,
+        "emergent_vegetation_acres": 4789.61
+      }
+    },
+    {
+      "scene_id": "20251010T185219_20251010T190103_T10SEH",
+      "acquisition_date": "2025-10-10",
+      "acquisition_time_utc": "2025-10-10T19:03:53.426000+00:00",
+      "tide_rank": 18,
+      "water_level_napa_interpolated_ft": 5.092,
+      "water_level_richmond_navd88_ft": 5.948,
+      "water_level_port_chicago_navd88_ft": 4.045,
+      "delta_head_ft": -1.903,
+      "water_level_mllw_ft": 8.212,
+      "tide_stage": "Flood (Rising)",
+      "tide_observation_time_utc": "2025-10-10 19:06",
+      "cloud_cover_percentage": 11.783823,
+      "areas": {
+        "exposed_mudflat_acres": 1146.81,
+        "exposed_mudflat_km2": 4.641,
+        "open_water_acres": 7621.26,
+        "open_water_km2": 30.842,
+        "shallow_water_edge_acres": 489.27,
+        "emergent_vegetation_acres": 2899.44
+      }
+    },
+    {
+      "scene_id": "20250920T184959_20250920T185856_T10SEH",
+      "acquisition_date": "2025-09-20",
+      "acquisition_time_utc": "2025-09-20T19:03:53.267000+00:00",
+      "tide_rank": 21,
+      "water_level_napa_interpolated_ft": 5.347,
+      "water_level_richmond_navd88_ft": 5.846,
+      "water_level_port_chicago_navd88_ft": 4.738,
+      "delta_head_ft": -1.108,
+      "water_level_mllw_ft": 8.467,
+      "tide_stage": "Steady",
+      "tide_observation_time_utc": "2025-09-20 19:06",
+      "cloud_cover_percentage": 13.5767,
+      "areas": {
+        "exposed_mudflat_acres": 932.2,
+        "exposed_mudflat_km2": 3.772,
+        "open_water_acres": 8178.37,
+        "open_water_km2": 33.097,
+        "shallow_water_edge_acres": 463.22,
+        "emergent_vegetation_acres": 3909.42
+      }
+    },
+    {
+      "scene_id": "20251005T185251_20251005T185754_T10SEH",
+      "acquisition_date": "2025-10-05",
+      "acquisition_time_utc": "2025-10-05T19:04:09.736000+00:00",
+      "tide_rank": 23,
+      "water_level_napa_interpolated_ft": 5.745,
+      "water_level_richmond_navd88_ft": 6.033,
+      "water_level_port_chicago_navd88_ft": 5.394,
+      "delta_head_ft": -0.639,
+      "water_level_mllw_ft": 8.865,
+      "tide_stage": "Steady",
+      "tide_observation_time_utc": "2025-10-05 19:06",
+      "cloud_cover_percentage": 2.041732,
+      "areas": {
+        "exposed_mudflat_acres": 855.59,
+        "exposed_mudflat_km2": 3.462,
+        "open_water_acres": 8153.76,
+        "open_water_km2": 32.997,
+        "shallow_water_edge_acres": 419.67,
+        "emergent_vegetation_acres": 3319.38
+      }
+    },
+    {
+      "scene_id": "20251020T185329_20251020T185627_T10SEH",
+      "acquisition_date": "2025-10-20",
+      "acquisition_time_utc": "2025-10-20T19:03:55.045000+00:00",
+      "tide_rank": 24,
+      "water_level_napa_interpolated_ft": 5.887,
+      "water_level_richmond_navd88_ft": 6.28,
+      "water_level_port_chicago_navd88_ft": 5.407,
+      "delta_head_ft": -0.873,
+      "water_level_mllw_ft": 9.007,
+      "tide_stage": "Steady",
+      "tide_observation_time_utc": "2025-10-20 19:06",
+      "cloud_cover_percentage": 0.004562,
+      "areas": {
+        "exposed_mudflat_acres": 704.82,
+        "exposed_mudflat_km2": 2.852,
+        "open_water_acres": 8297.7,
+        "open_water_km2": 33.58,
+        "shallow_water_edge_acres": 308.48,
+        "emergent_vegetation_acres": 2320.33
+      }
+    }
+  ]
+}

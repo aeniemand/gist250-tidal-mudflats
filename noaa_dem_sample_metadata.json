@@ -1,0 +1,54 @@
+{
+  "dataset_name": "2025 Lidar DEM (Hydro-flattened): San Francisco Bay - Delta Estuary, CA",
+  "sample_tile": {
+    "tile_id": "43478079",
+    "filename": "43478079.tif",
+    "download_url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/CA_SFBay_Hyfltnd_DEM_2025_14675/zone_2/43478079.tif",
+    "local_path": "C:\\Users\\ashni\\Documents\\Antigravity\\Projects\\data\\sample_tiles\\43478079.tif",
+    "file_size_bytes": 14493942
+  },
+  "elevation_units": "US Survey Foot (ftUS)",
+  "vertical_datum": "North American Vertical Datum of 1988 (NAVD88), GEOID18",
+  "vertical_datum_epsg": 6360,
+  "nodata_value": -999999.0,
+  "horizontal_crs": "California State Plane Zone 2 (US Survey Feet), EPSG:6418",
+  "grid_resolution": "1 foot (1.0 ftUS)",
+  "vertical_accuracy": "Tested 28.89 cm VVA (Vegetated Vertical Accuracy) at the 95th percentile",
+  "geotiff_file_inspection": {
+    "dimensions": {
+      "width": 2000,
+      "height": 2000
+    },
+    "bits_per_sample": 32,
+    "sample_format": "IEEE Floating Point",
+    "pixel_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "nodata_tag_42113": "-999999",
+    "geokey_vertical_cs": 6360,
+    "geokey_projected_cs": 6418,
+    "geo_ascii_params": "NAD83(2011) / California zone 2 (ftUS) + NAVD88 height (ftUS)|"
+  },
+  "source_metadata_summary": {
+    "source_xml_url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/CA_SFBay_Hyfltnd_DEM_2025_14675/ca2025_sfbay_hydfltd_m14675_met.xml",
+    "source_html_url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/CA_SFBay_Hyfltnd_DEM_2025_14675/ca2025_sfbay_hydfltd_m14675_met_forHumans.html",
+    "dataset_title": "2025 Lidar DEM (Hydro-flattened): San Francisco Bay - Delta Estuary, CA",
+    "vertical_datum": "North American Vertical Datum of 1988 (NAVD88), GEOID18",
+    "elevation_units": "US Survey Foot (ftUS)",
+    "vertical_datum_epsg": 6360,
+    "horizontal_datum": "NAD83 (2011)",
+    "horizontal_crs": "California State Plane Zone 2 (US Survey Feet), EPSG:6418",
+    "grid_resolution": "1 foot (1.0 ftUS)",
+    "hydro_flattened": true,
+    "vertical_accuracy": "Tested 28.89 cm VVA (Vegetated Vertical Accuracy) at the 95th percentile",
+    "source_distributor": "NOAA Office for Coastal Management",
+    "xml_root_tag": "{http://www.isotc211.org/2005/gmi}MI_Metadata"
+  },
+  "tile_inventory_summary": {
+    "total_tiles_in_index": 16260,
+    "intersecting_tiles_total": 599,
+    "exact_polygon_tiles": 272
+  }
+}

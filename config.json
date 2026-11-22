@@ -1,0 +1,42 @@
+{
+  "project_name": "GIST 250 - Napa-Sonoma Marshes Tidal Mudflat Exposure",
+  "milestone": "Milestone 1 - Public Data Inventory",
+  "region": {
+    "name": "Napa -- Sonoma Marshes Wildlife Area",
+    "aliases": ["Napa-Sonoma Marshes Wildlife Area", "Napa Sonoma Marshes WA"],
+    "expected_bounds_wgs84": {
+      "min_lon": -122.50,
+      "min_lat": 38.10,
+      "max_lon": -122.20,
+      "max_lat": 38.30
+    }
+  },
+  "sources": {
+    "cdfw_feature_service": "https://services2.arcgis.com/Uq9r85Potqm3MfRV/arcgis/rest/services/biosds3077_fpu/FeatureServer/0",
+    "padus_feature_service": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/PADUS_Public_Access/FeatureServer/0",
+    "noaa_dem_index_url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/CA_SFBay_Hyfltnd_DEM_2025_14675/index.html",
+    "noaa_dem_tileindex_zip": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/CA_SFBay_Hyfltnd_DEM_2025_14675/tileindex_CA_SFBay_Hyfltnd_DEM_2025.zip",
+    "noaa_dem_metadata_xml": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/CA_SFBay_Hyfltnd_DEM_2025_14675/ca2025_sfbay_hydfltd_m14675_met.xml",
+    "noaa_dem_metadata_html": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/CA_SFBay_Hyfltnd_DEM_2025_14675/ca2025_sfbay_hydfltd_m14675_met_forHumans.html",
+    "sentinel2_stac_api": "https://earth-search.aws.element84.com/v1/search"
+  },
+  "temporal": {
+    "start_date": "2025-08-01",
+    "end_date": "2025-10-31"
+  },
+  "earth_engine": {
+    "project": "fuelmode",
+    "collection": "COPERNICUS/S2_SR_HARMONIZED",
+    "max_cloud_percentage": 100
+  },
+  "storage": {
+    "output_dir": "data",
+    "sample_tiles_dir": "data/sample_tiles",
+    "boundary_geojson": "data/napa_sonoma_marshes_boundary.geojson",
+    "noaa_tiles_csv": "data/noaa_lidar_intersecting_tiles.csv",
+    "noaa_tiles_geojson": "data/noaa_lidar_intersecting_tiles.geojson",
+    "dem_metadata_json": "data/noaa_dem_sample_metadata.json",
+    "sentinel2_inventory_csv": "data/sentinel2_scenes_inventory.csv",
+    "coverage_map_html": "data/coverage_map.html"
+  }
+}
