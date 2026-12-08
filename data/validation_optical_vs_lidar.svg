@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400" style="font-family:Segoe UI,Arial,sans-serif;background:#ffffff;">
+<rect width="760" height="400" fill="#ffffff" rx="8"/>
+<text x="380" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Validation: Raw Optical MNDWI/MSAVI vs. Physical 1-ft LiDAR Hypsometric Curve</text>
+<text x="380" y="44" text-anchor="middle" font-size="11.5" fill="#475569">Physical DEM enforces strict monotonicity (Spearman ρ = -1.00) and removes Aug 11 turbidity (+1,829 ac) &amp; high-tide residual bias</text>
+<line x1="75" y1="345.0" x2="730" y2="345.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="65" y="349.0" text-anchor="end" font-size="10.5" fill="#64748b">0 ac</text>
+<line x1="75" y1="301.1" x2="730" y2="301.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="65" y="305.1" text-anchor="end" font-size="10.5" fill="#64748b">500 ac</text>
+<line x1="75" y1="257.1" x2="730" y2="257.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="65" y="261.1" text-anchor="end" font-size="10.5" fill="#64748b">1,000 ac</text>
+<line x1="75" y1="213.2" x2="730" y2="213.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="65" y="217.2" text-anchor="end" font-size="10.5" fill="#64748b">1,500 ac</text>
+<line x1="75" y1="169.2" x2="730" y2="169.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="65" y="173.2" text-anchor="end" font-size="10.5" fill="#64748b">2,000 ac</text>
+<line x1="75" y1="125.3" x2="730" y2="125.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="65" y="129.3" text-anchor="end" font-size="10.5" fill="#64748b">2,500 ac</text>
+<line x1="75" y1="81.4" x2="730" y2="81.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="65" y="85.4" text-anchor="end" font-size="10.5" fill="#64748b">3,000 ac</text>
+<line x1="75.0" y1="55" x2="75.0" y2="345" stroke="#f1f5f9" stroke-width="1"/>
+<text x="75.0" y="363" text-anchor="middle" font-size="10.5" fill="#64748b">+2.5 ft</text>
+<line x1="163.5" y1="55" x2="163.5" y2="345" stroke="#f1f5f9" stroke-width="1"/>
+<text x="163.5" y="363" text-anchor="middle" font-size="10.5" fill="#64748b">+3.0 ft</text>
+<line x1="252.0" y1="55" x2="252.0" y2="345" stroke="#f1f5f9" stroke-width="1"/>
+<text x="252.0" y="363" text-anchor="middle" font-size="10.5" fill="#64748b">+3.5 ft</text>
+<line x1="340.5" y1="55" x2="340.5" y2="345" stroke="#f1f5f9" stroke-width="1"/>
+<text x="340.5" y="363" text-anchor="middle" font-size="10.5" fill="#64748b">+4.0 ft</text>
+<line x1="429.1" y1="55" x2="429.1" y2="345" stroke="#f1f5f9" stroke-width="1"/>
+<text x="429.1" y="363" text-anchor="middle" font-size="10.5" fill="#64748b">+4.5 ft</text>
+<line x1="517.6" y1="55" x2="517.6" y2="345" stroke="#f1f5f9" stroke-width="1"/>
+<text x="517.6" y="363" text-anchor="middle" font-size="10.5" fill="#64748b">+5.0 ft</text>
+<line x1="606.1" y1="55" x2="606.1" y2="345" stroke="#f1f5f9" stroke-width="1"/>
+<text x="606.1" y="363" text-anchor="middle" font-size="10.5" fill="#64748b">+5.5 ft</text>
+<line x1="694.6" y1="55" x2="694.6" y2="345" stroke="#f1f5f9" stroke-width="1"/>
+<text x="694.6" y="363" text-anchor="middle" font-size="10.5" fill="#64748b">+6.0 ft</text>
+<polyline points="75.0,208.9 83.9,209.9 92.7,210.9 101.6,211.8 110.4,212.8 119.3,218.0 128.1,223.1 137.0,228.2 145.8,233.4 154.7,234.9 163.5,236.4 172.4,237.9 181.2,239.4 190.1,240.8 198.9,242.2 207.8,243.5 216.6,244.9 225.5,254.9 234.3,265.0 243.2,275.0 252.0,285.0 260.9,288.9 269.7,292.8 278.6,296.8 287.4,300.7 296.3,304.6 305.1,308.5 314.0,312.4 322.8,316.3 331.7,317.9 340.5,319.4 349.4,320.9 358.2,322.4 367.1,323.9 375.9,325.4 384.8,326.9 393.6,328.5 402.5,330.0 411.4,331.5 420.2,333.0 429.1,334.5 437.9,335.1 446.8,335.7 455.6,336.3 464.5,336.8 473.3,337.4 482.2,338.0 491.0,338.6 499.9,339.1 508.7,339.7 517.6,340.3 526.4,340.9 535.3,341.4 544.1,341.6 553.0,341.7 561.8,341.8 570.7,341.9 579.5,342.1 588.4,342.2 597.2,342.3 606.1,342.4 614.9,342.6 623.8,342.7 632.6,342.8 641.5,342.9 650.3,343.1 659.2,343.2 668.0,343.3 676.9,343.4 685.7,343.6 694.6,343.7 703.4,343.8 712.3,343.9 721.1,344.1 730.0,344.2" fill="none" stroke="#0284c7" stroke-width="3"/>
+<circle cx="156.3" cy="217.4" r="4.8" fill="#ec4899" stroke="#9d174d" stroke-width="1"/>
+<circle cx="163.9" cy="75.7" r="6.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+<text x="173.9" y="79.7" font-size="10.5" font-weight="700" fill="#dc2626">2025-08-11 Turbidity Spike (3,065 ac)</text>
+<circle cx="227.4" cy="256.8" r="4.8" fill="#ec4899" stroke="#9d174d" stroke-width="1"/>
+<circle cx="400.2" cy="274.9" r="4.8" fill="#ec4899" stroke="#9d174d" stroke-width="1"/>
+<circle cx="436.7" cy="273.8" r="4.8" fill="#ec4899" stroke="#9d174d" stroke-width="1"/>
+<circle cx="452.8" cy="252.7" r="4.8" fill="#ec4899" stroke="#9d174d" stroke-width="1"/>
+<circle cx="474.9" cy="257.8" r="4.8" fill="#ec4899" stroke="#9d174d" stroke-width="1"/>
+<circle cx="533.9" cy="244.2" r="4.8" fill="#ec4899" stroke="#9d174d" stroke-width="1"/>
+<circle cx="579.0" cy="263.1" r="4.8" fill="#ec4899" stroke="#9d174d" stroke-width="1"/>
+<circle cx="649.5" cy="269.8" r="4.8" fill="#ec4899" stroke="#9d174d" stroke-width="1"/>
+<circle cx="674.6" cy="283.1" r="4.8" fill="#ec4899" stroke="#9d174d" stroke-width="1"/>
+<text x="664.6" y="271.1" text-anchor="end" font-size="10" font-weight="600" fill="#9d174d">High-Tide Damp Edge (705 ac)</text>
+<text x="402.5" y="386" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">Interpolated Local Napa Tidal Water Level (ft NAVD88)</text>
+<text x="18" y="200.0" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b" transform="rotate(-90 18 200.0)">Exposed Mudflat Extent (Acres)</text>
+<rect x="455" y="67" width="265" height="72" fill="#f8fafc" stroke="#cbd5e1" rx="5"/>
+<line x1="467" y1="85" x2="489" y2="85" stroke="#0284c7" stroke-width="3"/><text x="497" y="89" font-size="10.5" font-weight="600" fill="#0f172a">1-ft LiDAR Hypsometric Curve (ρ = -1.00)</text>
+<circle cx="478" cy="106" r="4.5" fill="#ec4899"/><text x="497" y="110" font-size="10.5" fill="#334155">Raw Optical Sentinel-2 (R² = 0.43)</text>
+<circle cx="478" cy="125" r="5.5" fill="#dc2626"/><text x="497" y="129" font-size="10.5" fill="#991b1b">Wind/Sediment Turbidity Outlier</text>
+</svg>

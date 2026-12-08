@@ -1,0 +1,691 @@
+{
+  "generated_utc": "2026-12-04T14:04:48.359842+00:00",
+  "hydrodynamic_validation_martinez_9415102": {
+    "station_geometry": {
+      "richmond_to_martinez_km": 26.83,
+      "martinez_to_port_chicago_km": 7.87,
+      "direct_span_km": 34.64,
+      "martinez_interpolation_alpha": 0.7731
+    },
+    "dual_gauge_at_martinez": {
+      "n": 24,
+      "r": 0.9971,
+      "r2": 0.9941,
+      "rmse": 0.1218,
+      "mae": 0.1044,
+      "bias": 0.0475,
+      "max_abs_err": 0.223
+    },
+    "richmond_only_at_martinez": {
+      "n": 24,
+      "r": 0.5642,
+      "r2": 0.3183,
+      "rmse": 0.9777,
+      "mae": 0.8296,
+      "bias": 0.4602,
+      "max_abs_err": 1.985
+    },
+    "rmse_reduction_pct": 87.5,
+    "napa_vs_richmond_bias": {
+      "mean_abs_diff_ft": 0.458,
+      "max_abs_diff_ft": 1.039,
+      "delta_head_min_ft": -2.31,
+      "delta_head_max_ft": 1.208
+    },
+    "records": [
+      {
+        "date": "2025-08-01",
+        "stage": "Flood (Rising)",
+        "richmond_ft": 2.822,
+        "port_chicago_ft": 3.127,
+        "napa_ft": 2.959,
+        "martinez_obs_ft": 2.835,
+        "martinez_pred_ft": 3.058,
+        "dual_err_ft": 0.223,
+        "richmond_only_err_ft": -0.013,
+        "delta_head_ft": 0.305
+      },
+      {
+        "date": "2025-08-11",
+        "stage": "Flood (Rising)",
+        "richmond_ft": 3.888,
+        "port_chicago_ft": 1.919,
+        "napa_ft": 3.002,
+        "martinez_obs_ft": 2.165,
+        "martinez_pred_ft": 2.366,
+        "dual_err_ft": 0.201,
+        "richmond_only_err_ft": 1.723,
+        "delta_head_ft": -1.969
+      },
+      {
+        "date": "2025-08-26",
+        "stage": "Flood (Rising)",
+        "richmond_ft": 4.15,
+        "port_chicago_ft": 2.306,
+        "napa_ft": 3.32,
+        "martinez_obs_ft": 2.543,
+        "martinez_pred_ft": 2.724,
+        "dual_err_ft": 0.181,
+        "richmond_only_err_ft": 1.607,
+        "delta_head_ft": -1.844
+      },
+      {
+        "date": "2025-08-16",
+        "stage": "Steady",
+        "richmond_ft": 3.094,
+        "port_chicago_ft": 3.688,
+        "napa_ft": 3.361,
+        "martinez_obs_ft": 3.448,
+        "martinez_pred_ft": 3.553,
+        "dual_err_ft": 0.105,
+        "richmond_only_err_ft": -0.354,
+        "delta_head_ft": 0.594
+      },
+      {
+        "date": "2025-08-31",
+        "stage": "Steady",
+        "richmond_ft": 3.743,
+        "port_chicago_ft": 4.045,
+        "napa_ft": 3.879,
+        "martinez_obs_ft": 3.888,
+        "martinez_pred_ft": 3.976,
+        "dual_err_ft": 0.088,
+        "richmond_only_err_ft": -0.145,
+        "delta_head_ft": 0.302
+      },
+      {
+        "date": "2025-10-30",
+        "stage": "Ebb (Falling)",
+        "richmond_ft": 3.615,
+        "port_chicago_ft": 4.754,
+        "napa_ft": 4.128,
+        "martinez_obs_ft": 4.472,
+        "martinez_pred_ft": 4.496,
+        "dual_err_ft": 0.024,
+        "richmond_only_err_ft": -0.857,
+        "delta_head_ft": 1.139
+      },
+      {
+        "date": "2025-09-10",
+        "stage": "Flood (Rising)",
+        "richmond_ft": 5.315,
+        "port_chicago_ft": 3.005,
+        "napa_ft": 4.276,
+        "martinez_obs_ft": 3.33,
+        "martinez_pred_ft": 3.529,
+        "dual_err_ft": 0.199,
+        "richmond_only_err_ft": 1.985,
+        "delta_head_ft": -2.31
+      },
+      {
+        "date": "2025-09-15",
+        "stage": "Ebb (Falling)",
+        "richmond_ft": 3.94,
+        "port_chicago_ft": 4.823,
+        "napa_ft": 4.337,
+        "martinez_obs_ft": 4.652,
+        "martinez_pred_ft": 4.623,
+        "dual_err_ft": -0.029,
+        "richmond_only_err_ft": -0.712,
+        "delta_head_ft": 0.883
+      },
+      {
+        "date": "2025-08-06",
+        "stage": "Steady",
+        "richmond_ft": 4.675,
+        "port_chicago_ft": 4.183,
+        "napa_ft": 4.454,
+        "martinez_obs_ft": 4.318,
+        "martinez_pred_ft": 4.295,
+        "dual_err_ft": -0.023,
+        "richmond_only_err_ft": 0.357,
+        "delta_head_ft": -0.492
+      },
+      {
+        "date": "2025-08-18",
+        "stage": "Ebb (Falling)",
+        "richmond_ft": 4.255,
+        "port_chicago_ft": 4.895,
+        "napa_ft": 4.543,
+        "martinez_obs_ft": 4.859,
+        "martinez_pred_ft": 4.75,
+        "dual_err_ft": -0.109,
+        "richmond_only_err_ft": -0.604,
+        "delta_head_ft": 0.64
+      },
+      {
+        "date": "2025-09-30",
+        "stage": "Steady",
+        "richmond_ft": 4.364,
+        "port_chicago_ft": 4.872,
+        "napa_ft": 4.593,
+        "martinez_obs_ft": 4.708,
+        "martinez_pred_ft": 4.757,
+        "dual_err_ft": 0.049,
+        "richmond_only_err_ft": -0.344,
+        "delta_head_ft": 0.508
+      },
+      {
+        "date": "2025-09-25",
+        "stage": "Flood (Rising)",
+        "richmond_ft": 5.308,
+        "port_chicago_ft": 3.73,
+        "napa_ft": 4.598,
+        "martinez_obs_ft": 3.967,
+        "martinez_pred_ft": 4.088,
+        "dual_err_ft": 0.121,
+        "richmond_only_err_ft": 1.341,
+        "delta_head_ft": -1.578
+      },
+      {
+        "date": "2025-09-27",
+        "stage": "Flood (Rising)",
+        "richmond_ft": 4.941,
+        "port_chicago_ft": 4.259,
+        "napa_ft": 4.634,
+        "martinez_obs_ft": 4.222,
+        "martinez_pred_ft": 4.414,
+        "dual_err_ft": 0.192,
+        "richmond_only_err_ft": 0.719,
+        "delta_head_ft": -0.682
+      },
+      {
+        "date": "2025-10-15",
+        "stage": "Ebb (Falling)",
+        "richmond_ft": 4.091,
+        "port_chicago_ft": 5.299,
+        "napa_ft": 4.635,
+        "martinez_obs_ft": 5.171,
+        "martinez_pred_ft": 5.025,
+        "dual_err_ft": -0.146,
+        "richmond_only_err_ft": -1.08,
+        "delta_head_ft": 1.208
+      },
+      {
+        "date": "2025-09-07",
+        "stage": "Flood (Rising)",
+        "richmond_ft": 5.305,
+        "port_chicago_ft": 3.835,
+        "napa_ft": 4.644,
+        "martinez_obs_ft": 4.104,
+        "martinez_pred_ft": 4.169,
+        "dual_err_ft": 0.065,
+        "richmond_only_err_ft": 1.201,
+        "delta_head_ft": -1.47
+      },
+      {
+        "date": "2025-08-21",
+        "stage": "Flood (Rising)",
+        "richmond_ft": 5.236,
+        "port_chicago_ft": 4.176,
+        "napa_ft": 4.759,
+        "martinez_obs_ft": 4.396,
+        "martinez_pred_ft": 4.416,
+        "dual_err_ft": 0.02,
+        "richmond_only_err_ft": 0.84,
+        "delta_head_ft": -1.06
+      },
+      {
+        "date": "2025-09-05",
+        "stage": "Steady",
+        "richmond_ft": 5.2,
+        "port_chicago_ft": 4.623,
+        "napa_ft": 4.94,
+        "martinez_obs_ft": 4.793,
+        "martinez_pred_ft": 4.754,
+        "dual_err_ft": -0.039,
+        "richmond_only_err_ft": 0.407,
+        "delta_head_ft": -0.577
+      },
+      {
+        "date": "2025-10-10",
+        "stage": "Flood (Rising)",
+        "richmond_ft": 5.948,
+        "port_chicago_ft": 4.045,
+        "napa_ft": 5.092,
+        "martinez_obs_ft": 4.334,
+        "martinez_pred_ft": 4.477,
+        "dual_err_ft": 0.143,
+        "richmond_only_err_ft": 1.614,
+        "delta_head_ft": -1.903
+      },
+      {
+        "date": "2025-10-25",
+        "stage": "Flood (Rising)",
+        "richmond_ft": 5.617,
+        "port_chicago_ft": 4.56,
+        "napa_ft": 5.141,
+        "martinez_obs_ft": 4.708,
+        "martinez_pred_ft": 4.8,
+        "dual_err_ft": 0.092,
+        "richmond_only_err_ft": 0.909,
+        "delta_head_ft": -1.057
+      },
+      {
+        "date": "2025-10-25",
+        "stage": "Flood (Rising)",
+        "richmond_ft": 5.617,
+        "port_chicago_ft": 4.56,
+        "napa_ft": 5.141,
+        "martinez_obs_ft": 4.708,
+        "martinez_pred_ft": 4.8,
+        "dual_err_ft": 0.092,
+        "richmond_only_err_ft": 0.909,
+        "delta_head_ft": -1.057
+      },
+      {
+        "date": "2025-09-20",
+        "stage": "Steady",
+        "richmond_ft": 5.846,
+        "port_chicago_ft": 4.738,
+        "napa_ft": 5.347,
+        "martinez_obs_ft": 4.961,
+        "martinez_pred_ft": 4.989,
+        "dual_err_ft": 0.028,
+        "richmond_only_err_ft": 0.885,
+        "delta_head_ft": -1.108
+      },
+      {
+        "date": "2025-10-17",
+        "stage": "Ebb (Falling)",
+        "richmond_ft": 5.322,
+        "port_chicago_ft": 5.548,
+        "napa_ft": 5.424,
+        "martinez_obs_ft": 5.646,
+        "martinez_pred_ft": 5.497,
+        "dual_err_ft": -0.149,
+        "richmond_only_err_ft": -0.324,
+        "delta_head_ft": 0.226
+      },
+      {
+        "date": "2025-10-05",
+        "stage": "Steady",
+        "richmond_ft": 6.033,
+        "port_chicago_ft": 5.394,
+        "napa_ft": 5.745,
+        "martinez_obs_ft": 5.663,
+        "martinez_pred_ft": 5.539,
+        "dual_err_ft": -0.124,
+        "richmond_only_err_ft": 0.37,
+        "delta_head_ft": -0.639
+      },
+      {
+        "date": "2025-10-20",
+        "stage": "Steady",
+        "richmond_ft": 6.28,
+        "port_chicago_ft": 5.407,
+        "napa_ft": 5.887,
+        "martinez_obs_ft": 5.669,
+        "martinez_pred_ft": 5.605,
+        "dual_err_ft": -0.064,
+        "richmond_only_err_ft": 0.611,
+        "delta_head_ft": -0.873
+      }
+    ]
+  },
+  "optical_vs_hypsometric_validation": {
+    "spearman_monotonicity": {
+      "raw_optical_all_11": -0.5636,
+      "raw_optical_clean_10": -0.4303,
+      "lidar_hypsometric": -1.0
+    },
+    "optical_vs_waterlevel_r2": {
+      "all_11_scenes": 0.4087,
+      "clean_10_scenes": 0.4264
+    },
+    "optical_vs_lidar_discrepancy": {
+      "all_11_rmse_ac": 913.4296,
+      "clean_10_rmse_ac": 763.6268,
+      "aug11_turbidity_outlier": {
+        "date": "2025-08-11",
+        "scene_id": "20250811T184919_20250811T190222_T10SEH",
+        "napa_wl_ft": 3.002,
+        "tide_stage": "Flood (Rising)",
+        "delta_head_ft": -1.969,
+        "optical_mudflat_ac": 3064.75,
+        "hypso_mudflat_ac": 1235.37,
+        "residual_ac": 1829.38,
+        "open_water_ac": 5627.99,
+        "is_turbidity_outlier": true
+      },
+      "high_tide_residual": {
+        "date": "2025-10-20",
+        "scene_id": "20251020T185329_20251020T185627_T10SEH",
+        "napa_wl_ft": 5.887,
+        "tide_stage": "Steady",
+        "delta_head_ft": -0.873,
+        "optical_mudflat_ac": 704.82,
+        "hypso_mudflat_ac": 18.21,
+        "residual_ac": 686.61,
+        "open_water_ac": 8297.7,
+        "is_turbidity_outlier": false
+      }
+    },
+    "scenes": [
+      {
+        "date": "2025-08-01",
+        "scene_id": "20250801T184919_20250801T190325_T10SEH",
+        "napa_wl_ft": 2.959,
+        "tide_stage": "Flood (Rising)",
+        "delta_head_ft": 0.305,
+        "optical_mudflat_ac": 1451.99,
+        "hypso_mudflat_ac": 1250.09,
+        "residual_ac": 201.9,
+        "open_water_ac": 7512.02,
+        "is_turbidity_outlier": false
+      },
+      {
+        "date": "2025-08-11",
+        "scene_id": "20250811T184919_20250811T190222_T10SEH",
+        "napa_wl_ft": 3.002,
+        "tide_stage": "Flood (Rising)",
+        "delta_head_ft": -1.969,
+        "optical_mudflat_ac": 3064.75,
+        "hypso_mudflat_ac": 1235.37,
+        "residual_ac": 1829.38,
+        "open_water_ac": 5627.99,
+        "is_turbidity_outlier": true
+      },
+      {
+        "date": "2025-08-16",
+        "scene_id": "20250816T184941_20250816T185949_T10SEH",
+        "napa_wl_ft": 3.361,
+        "tide_stage": "Steady",
+        "delta_head_ft": 0.594,
+        "optical_mudflat_ac": 1003.34,
+        "hypso_mudflat_ac": 999.65,
+        "residual_ac": 3.69,
+        "open_water_ac": 7947.83,
+        "is_turbidity_outlier": false
+      },
+      {
+        "date": "2025-09-15",
+        "scene_id": "20250915T185031_20250915T185853_T10SEH",
+        "napa_wl_ft": 4.337,
+        "tide_stage": "Ebb (Falling)",
+        "delta_head_ft": 0.883,
+        "optical_mudflat_ac": 798.07,
+        "hypso_mudflat_ac": 175.41,
+        "residual_ac": 622.66,
+        "open_water_ac": 8380.31,
+        "is_turbidity_outlier": false
+      },
+      {
+        "date": "2025-08-18",
+        "scene_id": "20250818T185831_20250818T185825_T10SEH",
+        "napa_wl_ft": 4.543,
+        "tide_stage": "Ebb (Falling)",
+        "delta_head_ft": 0.64,
+        "optical_mudflat_ac": 810.39,
+        "hypso_mudflat_ac": 113.57,
+        "residual_ac": 696.82,
+        "open_water_ac": 8456.04,
+        "is_turbidity_outlier": false
+      },
+      {
+        "date": "2025-09-27",
+        "scene_id": "20250927T185831_20250927T185827_T10SEH",
+        "napa_wl_ft": 4.634,
+        "tide_stage": "Flood (Rising)",
+        "delta_head_ft": -0.682,
+        "optical_mudflat_ac": 1049.77,
+        "hypso_mudflat_ac": 101.65,
+        "residual_ac": 948.12,
+        "open_water_ac": 7808.58,
+        "is_turbidity_outlier": false
+      },
+      {
+        "date": "2025-08-21",
+        "scene_id": "20250821T184919_20250821T190312_T10SEH",
+        "napa_wl_ft": 4.759,
+        "tide_stage": "Flood (Rising)",
+        "delta_head_ft": -1.06,
+        "optical_mudflat_ac": 992.73,
+        "hypso_mudflat_ac": 85.27,
+        "residual_ac": 907.46,
+        "open_water_ac": 8144.72,
+        "is_turbidity_outlier": false
+      },
+      {
+        "date": "2025-10-10",
+        "scene_id": "20251010T185219_20251010T190103_T10SEH",
+        "napa_wl_ft": 5.092,
+        "tide_stage": "Flood (Rising)",
+        "delta_head_ft": -1.903,
+        "optical_mudflat_ac": 1146.81,
+        "hypso_mudflat_ac": 41.65,
+        "residual_ac": 1105.16,
+        "open_water_ac": 7621.26,
+        "is_turbidity_outlier": false
+      },
+      {
+        "date": "2025-09-20",
+        "scene_id": "20250920T184959_20250920T185856_T10SEH",
+        "napa_wl_ft": 5.347,
+        "tide_stage": "Steady",
+        "delta_head_ft": -1.108,
+        "optical_mudflat_ac": 932.2,
+        "hypso_mudflat_ac": 33.57,
+        "residual_ac": 898.63,
+        "open_water_ac": 8178.37,
+        "is_turbidity_outlier": false
+      },
+      {
+        "date": "2025-10-05",
+        "scene_id": "20251005T185251_20251005T185754_T10SEH",
+        "napa_wl_ft": 5.745,
+        "tide_stage": "Steady",
+        "delta_head_ft": -0.639,
+        "optical_mudflat_ac": 855.59,
+        "hypso_mudflat_ac": 22.25,
+        "residual_ac": 833.34,
+        "open_water_ac": 8153.76,
+        "is_turbidity_outlier": false
+      },
+      {
+        "date": "2025-10-20",
+        "scene_id": "20251020T185329_20251020T185627_T10SEH",
+        "napa_wl_ft": 5.887,
+        "tide_stage": "Steady",
+        "delta_head_ft": -0.873,
+        "optical_mudflat_ac": 704.82,
+        "hypso_mudflat_ac": 18.21,
+        "residual_ac": 686.61,
+        "open_water_ac": 8297.7,
+        "is_turbidity_outlier": false
+      }
+    ]
+  },
+  "gee_waterline_dem_calibration": {
+    "clean_10_stats": {
+      "n": 10,
+      "r": 0.5026,
+      "r2": 0.2526,
+      "rmse": 1.513,
+      "mae": 1.3192,
+      "bias": -1.235,
+      "max_abs_err": 2.441
+    },
+    "scenes": [
+      {
+        "date": "2025-08-01",
+        "napa_wl_ft": 2.959,
+        "waterline_dem_p25_ft": 2.953,
+        "waterline_dem_p50_ft": 3.295,
+        "waterline_dem_p75_ft": 3.773,
+        "pixel_count": 6413,
+        "is_turbidity_outlier": false
+      },
+      {
+        "date": "2025-08-11",
+        "napa_wl_ft": 3.002,
+        "waterline_dem_p25_ft": 2.297,
+        "waterline_dem_p50_ft": 2.953,
+        "waterline_dem_p75_ft": 3.546,
+        "pixel_count": 6594,
+        "is_turbidity_outlier": true
+      },
+      {
+        "date": "2025-08-16",
+        "napa_wl_ft": 3.361,
+        "waterline_dem_p25_ft": 2.953,
+        "waterline_dem_p50_ft": 3.446,
+        "waterline_dem_p75_ft": 4.038,
+        "pixel_count": 3681,
+        "is_turbidity_outlier": false
+      },
+      {
+        "date": "2025-09-15",
+        "napa_wl_ft": 4.337,
+        "waterline_dem_p25_ft": 2.644,
+        "waterline_dem_p50_ft": 3.447,
+        "waterline_dem_p75_ft": 4.267,
+        "pixel_count": 2670,
+        "is_turbidity_outlier": false
+      },
+      {
+        "date": "2025-08-18",
+        "napa_wl_ft": 4.543,
+        "waterline_dem_p25_ft": 2.953,
+        "waterline_dem_p50_ft": 3.484,
+        "waterline_dem_p75_ft": 4.329,
+        "pixel_count": 2630,
+        "is_turbidity_outlier": false
+      },
+      {
+        "date": "2025-09-27",
+        "napa_wl_ft": 4.634,
+        "waterline_dem_p25_ft": 2.642,
+        "waterline_dem_p50_ft": 3.445,
+        "waterline_dem_p75_ft": 3.936,
+        "pixel_count": 3765,
+        "is_turbidity_outlier": false
+      },
+      {
+        "date": "2025-08-21",
+        "napa_wl_ft": 4.759,
+        "waterline_dem_p25_ft": 3.049,
+        "waterline_dem_p50_ft": 3.446,
+        "waterline_dem_p75_ft": 3.951,
+        "pixel_count": 3791,
+        "is_turbidity_outlier": false
+      },
+      {
+        "date": "2025-10-10",
+        "napa_wl_ft": 5.092,
+        "waterline_dem_p25_ft": 2.953,
+        "waterline_dem_p50_ft": 3.446,
+        "waterline_dem_p75_ft": 3.936,
+        "pixel_count": 3544,
+        "is_turbidity_outlier": false
+      },
+      {
+        "date": "2025-09-20",
+        "napa_wl_ft": 5.347,
+        "waterline_dem_p25_ft": 2.953,
+        "waterline_dem_p50_ft": 3.446,
+        "waterline_dem_p75_ft": 4.016,
+        "pixel_count": 3361,
+        "is_turbidity_outlier": false
+      },
+      {
+        "date": "2025-10-05",
+        "napa_wl_ft": 5.745,
+        "waterline_dem_p25_ft": 2.458,
+        "waterline_dem_p50_ft": 3.413,
+        "waterline_dem_p75_ft": 4.074,
+        "pixel_count": 2920,
+        "is_turbidity_outlier": false
+      },
+      {
+        "date": "2025-10-20",
+        "napa_wl_ft": 5.887,
+        "waterline_dem_p25_ft": 2.953,
+        "waterline_dem_p50_ft": 3.446,
+        "waterline_dem_p75_ft": 4.231,
+        "pixel_count": 2223,
+        "is_turbidity_outlier": false
+      }
+    ]
+  },
+  "vegetation_cross_validation": {
+    "stack_scene_count": 29,
+    "persistence_marsh_acres": 3474.3,
+    "topo_spectral_marsh_acres": 3789.1,
+    "optical_only_marsh_acres": 2320.3,
+    "lower_shelf_biofilm_excluded_acres": 1019.7,
+    "confusion_acres": {
+      "both_marsh_tp": 2659.6,
+      "topo_only_fp": 1129.4,
+      "persistence_only_fn": 814.7,
+      "both_non_marsh_tn": 10646.3
+    },
+    "overall_agreement_pct": 87.25,
+    "cohens_kappa": 0.649,
+    "topo_spectral_iou_pct": 57.77,
+    "optical_only_iou_pct": 46.8,
+    "iou_gain_pct_pts": 10.97
+  },
+  "epoch_audit_2016_2025": {
+    "2025": {
+      "scene_id": "COPERNICUS/S2_SR_HARMONIZED/20251020T185329_20251020T185627_T10SEH",
+      "product_id": "S2B_MSIL2A_20251020T185329_N0511_R113_T10SEH_20251020T210250",
+      "overpass_utc": "2025-10-20 19:03:55 UTC",
+      "tide_navd88_ft": 2.995,
+      "cloud_pct": 0.0046,
+      "stats": {
+        "Subtidal": 5781.4,
+        "Pannes": 153.3,
+        "Mudflat": 505.5,
+        "Marsh": 3181.3,
+        "Levees": 1761.6,
+        "OpticalOnlyMarsh": 2416.9
+      }
+    },
+    "2022": {
+      "scene_id": "COPERNICUS/S2_SR_HARMONIZED/20220906T184919_20220906T185900_T10SEH",
+      "product_id": "S2B_MSIL2A_20220906T184919_N0510_R113_T10SEH_20240722T011458",
+      "overpass_utc": "2022-09-06 19:03:55 UTC",
+      "tide_navd88_ft": 5.008,
+      "cloud_pct": 0.0019,
+      "stats": {
+        "Subtidal": 6072.3,
+        "Pannes": 189.4,
+        "Mudflat": 588.8,
+        "Marsh": 2754.6,
+        "Levees": 1761.6,
+        "OpticalOnlyMarsh": 1754.4
+      }
+    },
+    "2019": {
+      "scene_id": "COPERNICUS/S2_SR_HARMONIZED/20190912T184949_20190912T190314_T10SEH",
+      "product_id": "S2B_MSIL2A_20190912T184949_N0500_R113_T10SEH_20230501T122229",
+      "overpass_utc": "2019-09-12 19:03:55 UTC",
+      "tide_navd88_ft": 3.649,
+      "cloud_pct": 0.001,
+      "stats": {
+        "Subtidal": 5798.2,
+        "Pannes": 219.8,
+        "Mudflat": 839.5,
+        "Marsh": 3542.4,
+        "Levees": 1761.6,
+        "OpticalOnlyMarsh": 4346.4
+      }
+    },
+    "2016": {
+      "scene_id": "COPERNICUS/S2_SR_HARMONIZED/20160624T184922_20160624T190210_T10SEH",
+      "product_id": "S2A_MSIL2A_20160624T184922_N0500_R113_T10SEH_20231008T050735",
+      "overpass_utc": "2016-06-24 19:03:55 UTC",
+      "tide_navd88_ft": 4.529,
+      "cloud_pct": 0.0332,
+      "stats": {
+        "Subtidal": 2388.4,
+        "Pannes": 502.1,
+        "Mudflat": 3403.2,
+        "Marsh": 3484.7,
+        "Levees": 1761.6,
+        "OpticalOnlyMarsh": 4131.3
+      }
+    }
+  }
+}

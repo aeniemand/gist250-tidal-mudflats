@@ -1,0 +1,62 @@
+{
+  "2025": {
+    "scene_id": "COPERNICUS/S2_SR_HARMONIZED/20251020T185329_20251020T185627_T10SEH",
+    "product_id": "S2B_MSIL2A_20251020T185329_N0511_R113_T10SEH_20251020T210250",
+    "overpass_utc": "2025-10-20 19:03:55 UTC",
+    "tide_navd88_ft": 2.995,
+    "cloud_pct": 0.0046,
+    "stats": {
+      "Subtidal": 5781.4,
+      "Pannes": 153.3,
+      "Mudflat": 505.5,
+      "Marsh": 3181.3,
+      "Levees": 1761.6,
+      "OpticalOnlyMarsh": 2416.9
+    }
+  },
+  "2022": {
+    "scene_id": "COPERNICUS/S2_SR_HARMONIZED/20220906T184919_20220906T185900_T10SEH",
+    "product_id": "S2B_MSIL2A_20220906T184919_N0510_R113_T10SEH_20240722T011458",
+    "overpass_utc": "2022-09-06 19:03:55 UTC",
+    "tide_navd88_ft": 5.008,
+    "cloud_pct": 0.0019,
+    "stats": {
+      "Subtidal": 6072.3,
+      "Pannes": 189.4,
+      "Mudflat": 588.8,
+      "Marsh": 2754.6,
+      "Levees": 1761.6,
+      "OpticalOnlyMarsh": 1754.4
+    }
+  },
+  "2019": {
+    "scene_id": "COPERNICUS/S2_SR_HARMONIZED/20190912T184949_20190912T190314_T10SEH",
+    "product_id": "S2B_MSIL2A_20190912T184949_N0500_R113_T10SEH_20230501T122229",
+    "overpass_utc": "2019-09-12 19:03:55 UTC",
+    "tide_navd88_ft": 3.649,
+    "cloud_pct": 0.001,
+    "stats": {
+      "Subtidal": 5798.2,
+      "Pannes": 219.8,
+      "Mudflat": 839.5,
+      "Marsh": 3542.4,
+      "Levees": 1761.6,
+      "OpticalOnlyMarsh": 4346.4
+    }
+  },
+  "2016": {
+    "scene_id": "COPERNICUS/S2_SR_HARMONIZED/20160624T184922_20160624T190210_T10SEH",
+    "product_id": "S2A_MSIL2A_20160624T184922_N0500_R113_T10SEH_20231008T050735",
+    "overpass_utc": "2016-06-24 19:03:55 UTC",
+    "tide_navd88_ft": 4.529,
+    "cloud_pct": 0.0332,
+    "stats": {
+      "Subtidal": 2388.4,
+      "Pannes": 502.1,
+      "Mudflat": 3403.2,
+      "Marsh": 3484.7,
+      "Levees": 1761.6,
+      "OpticalOnlyMarsh": 4131.3
+    }
+  }
+}

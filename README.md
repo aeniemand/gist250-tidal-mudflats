@@ -1,131 +1,103 @@
-# GIST 250: Napa–Sonoma Marshes Tidal Mudflat Exposure Mapping
+# GIST 250: Napa–Sonoma Marshes Intertidal Mudflat Exposure Mapping
 
-**Milestone 1 — Public Data Inventory & Spatial Boundary Verification**  
+**Final Capstone Project — Hydrodynamic Telemetry, 1-ft Bare-Earth LiDAR Hypsometry & Multi-Year Sentinel-2 Topo-Spectral Fusion**  
 *Course:* GIST 250  
-*Tools:* Python standard library, Google Earth Engine Python API, Leaflet  
-*Study Area:* Napa–Sonoma Marshes Wildlife Area, San Pablo Bay / SF Bay Delta, California  
+*Study Area:* Napa–Sonoma Marshes Wildlife Area (CDFW `ds3077`, `100.02 km²` / `24,716 acres`), San Pablo Bay, CA  
+*Vertical Datum:* `NAVD88 (GEOID18)` (`EPSG:6360`) | *Coastal Reference:* `MLLW = NAVD88 + 3.12 ft`
 
 ---
 
-## 1. Project Overview
+## Live Interactive Links
 
-This project establishes an automated, reproducible workflow in Python and Google Earth Engine to model tidal mudflat exposure across the Napa–Sonoma Marshes. 
-
-For **Milestone 1**, a unified pipeline builds the complete geospatial data inventory required for hydrodynamic and remote-sensing analysis:
-1. **Public Boundary Discovery & Verification:** Automates retrieval of official wildlife area boundaries from the California Department of Fish and Wildlife (CDFW) with USGS Protected Areas Database of the United States (PAD-US) fallback.
-2. **High-Resolution Elevation Model Inventory:** Parses NOAA's 2025 Bay–Delta Hydro-flattened LiDAR DEM index (1 ft resolution), computes spatial intersections, archives tile URLs to CSV/GeoJSON, downloads a single tile for metadata validation, and extracts elevation units, vertical datum, and NoData flags.
-3. **Multispectral Satellite Inventory:** Catalogs Sentinel-2 Surface Reflectance scenes over the study area for August–October 2025, recording scene IDs, UTC acquisition timestamps, and cloud cover metrics via the Google Earth Engine Python API (with an independent public STAC fallback).
-4. **Interactive Coverage Mapping:** Produces a Leaflet web map displaying the verified boundary, LiDAR tile grid, and downloaded sample tile.
+- **Live Dashboard (GitHub Pages):** [Open Interactive Dashboard v2.0](https://aeniemand.github.io/gist250-tidal-mudflats/data/dashboard_v2.html) *(View 1 standalone simulation runs permanently in any browser; View 2 & View 3 Earth Engine tile layers require active GEE token refreshes via `python dashboard_v2.py`)*
+- **Technical Design Document (Google Docs — Final Draft):** [GIST 250 Final Draft TDD](https://docs.google.com/document/d/1hBoZDsIYEbF8Bl42buT6ncYv55mzvdIi7L6XM6fEHwE/edit) (also archived locally as [`TDD_Final_Draft.md`](TDD_Final_Draft.md))
+- **Final Presentation (Google Slides):** [GIST 250 Final Presentation (17 Slides)](https://docs.google.com/presentation/d/17Y6DkJHz4BM9cn-TwCcKxYZCf3ypUtCvP9Moqm_y8Ho/edit) (also archived as [`GIST250_Final_Presentation.pdf`](GIST250_Final_Presentation.pdf))
 
 ---
 
-## 2. Quickstart & Execution
+## 1. Project Overview & Completed Milestones
 
-### Single Command Rerun
-Run the full inventory pipeline end-to-end with:
+All project milestones are **complete**. This repository implements an automated Python + Google Earth Engine pipeline to quantify how mixed semidiurnal tides, storm-surge Non-Tidal Residuals (NTR), and 1995–2017 phased salt-pond levee breaches control intertidal mudflat exposure across the Napa–Sonoma Marshes:
 
-```bash
-python run_inventory.py
-```
-
-### Command Options
-```bash
-# Run with default configuration
-python run_inventory.py
-
-# Run with a custom configuration file
-python run_inventory.py --config my_custom_config.json
-```
+1. **Public Boundary & Elevation Inventory (Milestone 1 — Complete):**
+   - Verified `100.02 km²` (`24,716-acre`) CDFW `ds3077` boundary (`boundary.py`, with USGS PAD-US fallback).
+   - Intersected `16,260` NOAA 2025 Bay–Delta Hydro-flattened `1.0 ftUS` LiDAR tiles (`EPSG:6418`, `28.89 cm VVA` 95th percentile) down to **`599` candidate tiles** (`272` exact polygon overlap) in `NAVD88 GEOID18`.
+2. **Dual-Gauge Estuarine Interpolation & Storm Surge Tracking (Milestone 2 — Complete):**
+   - Replaced single-station tides with dual-station 6-minute NOAA CO-OPS interpolation (`WL_Napa = 0.55 × Richmond #9414863 + 0.45 × Port Chicago #9415144`) + live 48-hour forecast & `NTR = Observed − Predicted` (`tide_gauge_matcher.py` & `dashboard_v2.py`).
+   - Independently validated against hidden middle station **Martinez (`#9415102`, `n = 24`)**, cutting RMSE by **`87.5%`** from `0.978 ft` to **`0.122 ft`** (`R² = 0.994`).
+3. **20 m Hypsometric Slicing & 2016–2025 Topo-Spectral Habitat Mosaic (Milestone 3 — Complete):**
+   - Built continuous `0.1 ft` bare-earth inundation slicing across 6 elevation tiers (`mudflat_classification.py`, native `20 m` SWIR physical scale with `1,600 m²` MMU).
+   - Built a 12-date (`2016-06-24` to `2025-10-20`, `< 0.05%` cloud) **DEM + MSAVI + MNDWI** habitat mosaic in Earth Engine (`dashboard_v2.py`), preserving vegetated levees/berms (`MSAVI >= 0.08` above `+5.0 ft`) and pairing each date with its exact acquisition tide + toggleable dynamic mudflat overlay (`#chkMosaicMudflatOverlay`).
+4. **4-Check Independent Validation & Interactive Dashboard v2.0 (Final Capstone — Complete):**
+   - Built `validate_pipeline.py` (`data/validation_metrics.json`) and compiled standalone **`data/dashboard_v2.html`** (`2.22 MB`) featuring View 1 (Dynamic Inundation Simulator), View 2 (12-Date Habitat Mosaic + Overlay), and View 3 (1 m USGS 3DEP + 315°/45° Hillshade & NOAA LiDAR Acquisition Card).
 
 ---
 
-## 3. Milestone 1 Results Summary
+## 2. Key Quantitative Results & Validation
 
-### A. Boundary Verification (CDFW ds3077)
-* **Dataset:** California Department of Fish and Wildlife Public Access Lands (`ds3077`)
-* **Layer Endpoint:** `https://services2.arcgis.com/Uq9r85Potqm3MfRV/arcgis/rest/services/biosds3077_fpu/FeatureServer/0`
-* **Matched Feature Name:** `Napa -- Sonoma Marshes Wildlife Area` (OBJECTID: 257)
-* **Property Type:** Wildlife Area (Region 3 - Bay Delta)
-* **Reported Area:** 100,022,082 m² (~24,716 acres / ~100 km²)
-* **Verified Extent (WGS84):**
-  * Longitude: `[-122.45350, -122.25817]`
-  * Latitude: `[38.12157, 38.23804]`
-* **Verification Status:** **VERIFIED** (Passes name alias check and bounding coordinates match regional estuary extent).
-* **Fallback Configured:** USGS PAD-US (`PADUS_Public_Access` FeatureServer) is fully implemented in `boundary.py` if CDFW REST services are ever unavailable.
-
-### B. NOAA 2025 Bay–Delta LiDAR DEM (Dataset #14675)
-* **Source Index:** `https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/CA_SFBay_Hyfltnd_DEM_2025_14675/index.html`
-* **Tile Grid:** California State Plane Zone 2 (US Survey Feet), EPSG: 6418
-* **Intersecting Tiles:**
-  * **599 tiles** within the boundary envelope bounding box.
-  * **272 tiles** strictly intersecting the detailed wetland polygon boundaries.
-* **Sample Tile Downloaded:** `43478079.tif` (13.82 MB) saved to `data/sample_tiles/43478079.tif`
-* **Verified Technical Metadata:**
-  * **Elevation Units:** `US Survey Foot (ftUS)`
-  * **Vertical Datum:** `North American Vertical Datum of 1988 (NAVD88), GEOID18` (EPSG: 6360 / GeoKey 4096)
-  * **NoData Value:** `-999999.0` (TIFF Tag 42113 / `GDAL_NODATA`)
-  * **Horizontal Coordinate System:** `NAD83(2011) / California zone 2 (ftUS)` (EPSG: 6418 / GeoKey 3072)
-  * **Grid Resolution:** `1.0 ft x 1.0 ft` hydro-flattened cell spacing
-  * **Vertical Positional Accuracy:** Tested 28.89 cm Vegetated Vertical Accuracy (VVA) at the 95th percentile
-
-### C. Sentinel-2 Surface Reflectance (August–October 2025)
-* **Target Collection:** `COPERNICUS/S2_SR_HARMONIZED`
-* **Study Area Tile:** MGRS `10SEH`
-* **Date Range:** `2025-08-01` to `2025-10-31`
-* **Scenes Discovered:** **24 scenes**
-* **Cloud Cover Distribution:** Ranging from 0.0% to 100.0%
-* **Earth Engine Status:** **Active & Verified** (Authenticated with Google Cloud Project `fuelmode`). Query executed directly through the Google Earth Engine Python API.
-
----
-
-## 4. Google Earth Engine Authentication Status
-
-* **Status:** **FULLY INITIALIZED & OPERATIONAL**
-* **Project ID:** `fuelmode`
-* **Backend:** Google Earth Engine Python API (`ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')`)
-* **Verification Query:** Verified via `ee.Initialize(project='fuelmode')` and spatial reduction over the Napa–Sonoma Marshes boundary.
-
-If you ever need to switch projects or refresh credentials, update `"project"` in `config.json` or run:
-```bash
-python -c "import ee; ee.Initialize(project='YOUR_NEW_PROJECT')"
-```
-
----
-
-## 5. File Manifest
-
-All project outputs are stored in `data/`:
-
-| File | Size | Description |
+| Metric / Validation Check | Key Verified Result | Significance |
 | :--- | :--- | :--- |
-| `data/napa_sonoma_marshes_boundary.geojson` | 180.6 KB | Verified CDFW boundary GeoJSON with audit metadata |
-| `data/noaa_lidar_intersecting_tiles.csv` | 135.0 KB | CSV listing 599 matching LiDAR DEM tile URLs, SRS, and bounding coordinates |
-| `data/noaa_lidar_intersecting_tiles.geojson` | 589.0 KB | GeoJSON polygons for all intersecting tile footprints |
-| `data/noaa_dem_sample_metadata.json` | 2.4 KB | Verified elevation units, vertical datum, NoData, and resolution |
-| `data/sample_tiles/43478079.tif` | 13.82 MB | Single downloaded sample GeoTIFF tile |
-| `data/sentinel2_scenes_inventory.csv` | 3.5 KB | 25 Sentinel-2 scenes with UTC timestamps and cloud coverage metrics |
-| `data/coverage_map.html` | 362.4 KB | Standalone interactive Leaflet map of the study area |
+| **Hypsometric Concentration** | **`812.6 ac` (`55%`)** between `+3.3` and `+3.9 ft NAVD88`; **`455.9 ac`** shift across `+3.3 → +3.5 ft` (`2.4 in`) | Former salt pond beds act as flat tidal thresholds; static 5-day satellite snapshots miss low-tide exposure peaks. |
+| **Live Storm Surge Impact (Dec 4, 2026)** | **`+0.94 ft` live NTR** above forecast (`+0.93 to +0.97 ft`); **`10.1 hr`** low-tide window (`<= +3.8 ft`) | Atmospheric River / Kelvin wave setup drowned **`265+ acres`** of mudflat relative to tide tables alone. |
+| **Check 1 — Gauge Leave-One-Out (`#9415102`)** | Dual-gauge `RMSE = 0.122 ft` (`R² = 0.994`) vs. Richmond-only `0.978 ft` (**`87.5%` error reduction**) | Proves blending seaward (`Richmond`) and landward (`Port Chicago`) gauges accurately captures Carquinez head & lag. |
+| **Check 2 — Optical vs. LiDAR Curve (`n = 11`)** | Raw optical `R² = 0.409` (`0.426` clean) vs. LiDAR monotonic `Spearman r = -1.0`; Aug 11 plume spike **`3,064.75 ac`** | Wind-driven turbidity and damp high-tide edges (`704.82 ac` @ `+5.89 ft`) fool optical MNDWI without LiDAR anchoring. |
+| **Check 3 — Observed Waterline Plateau (`n = 10`)** | Satellite water-edge elevation stalls near **`+3.45 ft NAVD88`** above `+4 ft` bay tide (`R² = 0.253`) | Reveals hydraulic muting/choking across narrow pond levee breaches and steep marsh scarps. |
+| **Check 4 — 29-Scene Marsh Cross-Validation** | **`87.25%` agreement** (`κ = 0.649`), **`+10.97%` IoU** gain, recovers `764–1,000 ac` brown pickleweed | DEM + MSAVI separates true rooted marsh from **`1,019.7 ac`** of temporary mudflat algal biofilms. |
 
 ---
 
-## 6. Project Architecture
+## 3. Quickstart & Local Execution
 
+### Regenerate the Standalone Dashboard (Live NOAA + GEE Tiles)
+```bash
+python dashboard_v2.py
+python -m http.server 8080
+# Open http://localhost:8080/data/dashboard_v2.html
 ```
+
+### Run Full 4-Check Validation Suite
+```bash
+python validate_pipeline.py
+# Writes audited statistics to data/validation_metrics.json
+```
+
+### Rebuild the 17-Slide Presentation Deck
+```bash
+python build_presentation.py
+# Outputs GIST250_Final_Presentation.html and GIST250_Final_Presentation.pdf
+```
+
+---
+
+## 4. Repository Architecture & Key Outputs
+
+```text
 .
-├── config.json                 # Configurable URLs, dates, bounds, and output paths
-├── config.py                   # Configuration loader with safe path resolution
-├── boundary.py                 # CDFW / PAD-US query, geometry validation & GeoJSON export
-├── noaa_lidar.py               # NOAA shapefile parser, spatial intersection & GeoTIFF reader
-├── earth_engine_inventory.py   # Earth Engine API & open STAC Sentinel-2 cataloger
-├── coverage_map.py             # Leaflet HTML interactive coverage map generator
-├── run_inventory.py            # Master CLI orchestrator (`python run_inventory.py`)
-├── README.md                   # Project documentation & technical report
-└── data/                       # Generated inventory datasets and sample GeoTIFF
+├── index.html                        # GitHub Pages redirect -> data/dashboard_v2.html
+├── dashboard_v2.py                   # Master Dashboard v2.0 compiler (NOAA CO-OPS + GEE + Leaflet)
+├── validate_pipeline.py              # 4-check empirical validation suite (outputs validation_metrics.json)
+├── build_presentation.py             # Generates 17-slide HTML & PDF presentation
+├── boundary.py                       # CDFW ds3077 / USGS PAD-US boundary extraction
+├── noaa_lidar.py                     # NOAA 2025 LiDAR tile intersection & GeoTIFF metadata audit
+├── tide_gauge_matcher.py             # Historical Sentinel-2 <-> 6-min NOAA dual-gauge matching
+├── mudflat_classification.py         # 0.1-ft hypsometric exposure curve & 20m tier GeoJSONs
+├── earth_engine_inventory.py         # Sentinel-2 L2A scene cataloging (GEE + STAC fallback)
+├── config.py / config.json           # Centralized paths, gauge IDs, and GEE project settings
+├── TDD_Final_Draft.md                # Final Technical Design Document (sections 1–9 + AI Disclosure)
+├── METHODOLOGY_JUSTIFICATIONS.md     # Detailed geospatial engineering ledger (Decisions 01–11)
+└── data/
+    ├── dashboard_v2.html             # Self-contained interactive dashboard (2.22 MB)
+    ├── validation_metrics.json       # Audited validation results across all 4 checks
+    ├── noaa_dem_sample_metadata.json # NOAA 2025 LiDAR vertical datum & accuracy metadata
+    ├── tide_exposure_curve.csv       # 0.1-ft mudflat exposure curve (+1.5 to +6.5 ft NAVD88)
+    ├── sentinel2_tide_matched_scenes.csv # 24 Sentinel-2 scenes paired with dual-gauge tides
+    ├── classified_mudflat_hypsometric_tiers.geojson # 6-tier elevation polygons (20m MMU)
+    └── napa_sonoma_marshes_boundary.geojson # CDFW ds3077 boundary polygon
 ```
 
 ---
 
-## 7. Next Milestones
-
-* **Milestone 2:** Gauge matching (NOAA CO-OPS tide gauge stations at Port Chicago, Mare Island, Richmond) and water/mudflat spectral indices (NDWI, MNDWI, AWEInsh) across the 25 Sentinel-2 scenes.
-* **Milestone 3:** Digital Elevation Model alignment, vertical datum conversion (NAVD88 to MLLW/MHHW using NOAA VDatum), and exposure time-series modeling.
+## 5. Future Work (Thesis Roadmap)
+- Collect pond sediment cores, feldspar markers, and RTK-GPS surveys across ponds spanning 1995–2017 breach ages to calibrate **USGS 2D WARMER** sediment accretion under sea-level rise.
+- Deploy interior water-level pressure loggers to quantify breach sill attenuation driving the `+3.45 ft` hydraulic plateau.
+- Mask diked **managed ponds (`1, 1A, 2, 6, 7, 7A, 8`)** separately from tidally breached basins in View 2 and couple daily exposure windows with the 2000–2025 monthly waterbird survey dataset.

@@ -1,0 +1,19 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Large binary geospatial data files (>10MB)
+data/sample_tiles/*.tif
+data/*.zip
+
+# Virtual environments
+venv/
+env/
+.env
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
