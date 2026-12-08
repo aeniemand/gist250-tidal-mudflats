@@ -273,8 +273,12 @@ def generate_earth_engine_tiles(cfg, boundary_coords):
         "dem_url": None,
         "hillshade_url": None,
         "mosaic_url": None,
+        "dem_static": None,
+        "hillshade_static": None,
+        "static_bounds": None,
         "mosaic_epochs": {},
         "mosaic_dates": {},
+        "mosaic_static": {},
         "mosaic_meta": {},
         "status": "Disabled",
     }
@@ -285,8 +289,41 @@ def generate_earth_engine_tiles(cfg, boundary_coords):
         ee.Initialize(project=project_id)
         ee_geom = ee.Geometry.MultiPolygon(boundary_coords)
 
+        xs = [lon for poly in boundary_coords for ring in poly for lon, lat in ring]
+        ys = [lat for poly in boundary_coords for ring in poly for lon, lat in ring]
+        lon_min, lon_max = min(xs), max(xs)
+        lat_min, lat_max = min(ys), max(ys)
+        region_ring = [
+            [lon_min, lat_min],
+            [lon_max, lat_min],
+            [lon_max, lat_max],
+            [lon_min, lat_max],
+            [lon_min, lat_min],
+        ]
+        ee_tiles["static_bounds"] = [[lat_min, lon_min], [lat_max, lon_max]]
+
+        static_dir = cfg["paths"]["output_dir"] / "tiles_static"
+        static_dir.mkdir(parents=True, exist_ok=True)
+
+        def save_static_png(viz_img, out_name, dims=1400):
+            thumb_url = viz_img.getThumbURL({
+                "region": region_ring,
+                "crs": "EPSG:3857",
+                "dimensions": dims,
+                "format": "png",
+            })
+            out_path = static_dir / out_name
+            out_path.write_bytes(urllib.request.urlopen(thumb_url, timeout=45).read())
+            return f"tiles_static/{out_name}"
+
         # 1. 1-meter Topo-Bathy DEM Mosaic
-        dem = ee.ImageCollection("USGS/3DEP/1m").filterBounds(ee_geom).mosaic().clip(ee_geom)
+        dem = (
+            ee.ImageCollection("USGS/3DEP/1m")
+            .filterBounds(ee_geom)
+            .mosaic()
+            .setDefaultProjection("EPSG:4326", None, 5)
+            .clip(ee_geom)
+        )
         dem_ft = dem.multiply(3.28084)
 
         dem_viz = dem_ft.visualize(
@@ -301,12 +338,14 @@ def generate_earth_engine_tiles(cfg, boundary_coords):
         )
         dem_map = dem_viz.getMapId()
         ee_tiles["dem_url"] = dem_map["tile_fetcher"].url_format
+        ee_tiles["dem_static"] = save_static_png(dem_viz, "dem.png", dims=1400)
 
         # 2. Multi-Directional Hillshade
         terrain = ee.Terrain.hillshade(dem, 315, 45).clip(ee_geom)
         hs_viz = terrain.visualize(min=100, max=255, opacity=0.65)
         hs_map = hs_viz.getMapId()
         ee_tiles["hillshade_url"] = hs_map["tile_fetcher"].url_format
+        ee_tiles["hillshade_static"] = save_static_png(hs_viz, "hillshade.png", dims=1400)
 
         # 3. Date-Selectable Multi-Year Wetland Habitat Mosaic (2016 -> 2025)
         # Uses exact cloud-free (<0.05% cloud) Sentinel-2 L2A scenes across every year plus key 2025 tidal stages.
@@ -396,6 +435,15 @@ def generate_earth_engine_tiles(cfg, boundary_coords):
             ee_tiles["mosaic_dates"][date_str] = tile_url
             if epoch_yr:
                 ee_tiles["mosaic_epochs"][epoch_yr] = tile_url
+
+            mosaic_static_viz = mosaic.visualize(
+                min=1,
+                max=5,
+                palette=["1d4ed8", "06b6d4", "d97706", "15803d", "64748b"],
+            )
+            ee_tiles["mosaic_static"][date_str] = save_static_png(
+                mosaic_static_viz, f"mosaic_{date_str}.png", dims=1200
+            )
 
             # Authentic 20m pixel acreages from GEE
             groups = (
@@ -1678,12 +1726,23 @@ def build_dashboard_v2():
       radius: 7, color: '#0369a1', fillColor: '#38bdf8', fillOpacity: 0.9, weight: 2
     }}).addTo(map).bindPopup('<strong>NOAA Station #9415144 (Port Chicago)</strong><br>Suisun Bay / Delta Landward Boundary');
 
-    // View 2: Wetland Habitat Mosaic (GEE Tile + Vector Layers)
-    var mosaicTileLayer = null;
-    var defaultMosaicUrl = (eeTiles.mosaic_epochs && eeTiles.mosaic_epochs['2025']) || eeTiles.mosaic_url;
-    if (defaultMosaicUrl) {{
-      mosaicTileLayer = L.tileLayer(defaultMosaicUrl, {{ maxZoom: 18, opacity: 0.88 }});
+    // Helper: create persistent static EPSG:3857 PNG overlay (never expires on GitHub Pages)
+    // with GEE XYZ tile fallback if static asset is absent.
+    function createRasterOverlay(staticRelUrl, geeTileUrl, opacity) {{
+      if (staticRelUrl && eeTiles && eeTiles.static_bounds) {{
+        return L.imageOverlay(staticRelUrl, eeTiles.static_bounds, {{ opacity: opacity, interactive: false }});
+      }}
+      if (geeTileUrl) {{
+        return L.tileLayer(geeTileUrl, {{ maxZoom: 18, opacity: opacity }});
+      }}
+      return null;
     }}
+
+    // View 2: Wetland Habitat Mosaic (Static GEE Raster + Vector Fallback)
+    var defaultMosaicDate = '2025-10-20';
+    var defaultStaticMosaic = (eeTiles.mosaic_static && eeTiles.mosaic_static[defaultMosaicDate]) || null;
+    var defaultMosaicUrl = (eeTiles.mosaic_epochs && eeTiles.mosaic_epochs['2025']) || eeTiles.mosaic_url;
+    var mosaicTileLayer = createRasterOverlay(defaultStaticMosaic, defaultMosaicUrl, 0.88);
     var shallowLayer = L.geoJSON(shallowData, {{
       style: {{ color: '#06b6d4', weight: 1, fillColor: '#06b6d4', fillOpacity: 0.55 }}
     }});
@@ -1691,15 +1750,9 @@ def build_dashboard_v2():
       style: {{ color: '#b45309', weight: 1.2, fillColor: '#d97706', fillOpacity: 0.70 }}
     }});
 
-    // View 3: LiDAR Geomorphology (GEE DEM & Hillshade + NOAA Grid)
-    var demTileLayer = null;
-    if (eeTiles.dem_url) {{
-      demTileLayer = L.tileLayer(eeTiles.dem_url, {{ maxZoom: 18, opacity: 0.82 }});
-    }}
-    var hillshadeTileLayer = null;
-    if (eeTiles.hillshade_url) {{
-      hillshadeTileLayer = L.tileLayer(eeTiles.hillshade_url, {{ maxZoom: 18, opacity: 0.65 }});
-    }}
+    // View 3: LiDAR Geomorphology (Static 3DEP DEM & Hillshade + NOAA Grid)
+    var demTileLayer = createRasterOverlay(eeTiles.dem_static, eeTiles.dem_url, 0.82);
+    var hillshadeTileLayer = createRasterOverlay(eeTiles.hillshade_static, eeTiles.hillshade_url, 0.65);
     var noaaGridLayer = L.geoJSON(tilesData, {{
       style: function(f) {{
         return f.properties.is_sample
@@ -1755,17 +1808,20 @@ def build_dashboard_v2():
         var meta = (eeTiles && eeTiles.mosaic_meta && eeTiles.mosaic_meta[resolvedDate]) ? eeTiles.mosaic_meta[resolvedDate] : null;
         var tideStr = meta ? (' @ ' + (meta.tide_ft >= 0 ? '+' : '') + meta.tide_ft.toFixed(2) + ' ft NAVD88') : '';
         bannerTitle.textContent = 'Wetland Habitat Mosaic (' + resolvedDate + tideStr + ' — DEM + MSAVI)';
+        var targetStatic = (eeTiles && eeTiles.mosaic_static && eeTiles.mosaic_static[resolvedDate]) || null;
+        var targetUrl = (eeTiles && eeTiles.mosaic_dates && eeTiles.mosaic_dates[resolvedDate]) || (eeTiles && eeTiles.mosaic_epochs && eeTiles.mosaic_epochs[resolvedDate.slice(0, 4)]) || (eeTiles && eeTiles.mosaic_url);
+        if (!mosaicTileLayer) {{
+          mosaicTileLayer = createRasterOverlay(targetStatic, targetUrl, 0.88);
+        }} else if (targetStatic && eeTiles && eeTiles.static_bounds) {{
+          mosaicTileLayer.setUrl(targetStatic);
+        }} else if (targetUrl) {{
+          mosaicTileLayer.setUrl(targetUrl);
+        }}
         if (mosaicTileLayer) {{
           map.addLayer(mosaicTileLayer);
         }} else {{
-          var targetUrl = (eeTiles.mosaic_dates && eeTiles.mosaic_dates[resolvedDate]) || (eeTiles.mosaic_epochs && eeTiles.mosaic_epochs[resolvedDate.slice(0, 4)]) || eeTiles.mosaic_url;
-          if (targetUrl) {{
-            mosaicTileLayer = L.tileLayer(targetUrl, {{ maxZoom: 18, opacity: 0.88 }});
-            map.addLayer(mosaicTileLayer);
-          }} else {{
-            map.addLayer(shallowLayer);
-            map.addLayer(mudLowLayer);
-          }}
+          map.addLayer(shallowLayer);
+          map.addLayer(mudLowLayer);
         }}
         if (mosaicMudflatOverlayActive) {{
           if (meta && typeof meta.tide_ft === 'number') {{
@@ -2434,17 +2490,19 @@ def build_dashboard_v2():
 
     function onMosaicYearChange(yearOrDate) {{
       var dateKey = resolveMosaicDate(yearOrDate);
+      var targetStatic = (eeTiles && eeTiles.mosaic_static && eeTiles.mosaic_static[dateKey]) || null;
       var targetUrl = (eeTiles && eeTiles.mosaic_dates && eeTiles.mosaic_dates[dateKey])
         || (eeTiles && eeTiles.mosaic_epochs && eeTiles.mosaic_epochs[yearOrDate]);
-      if (!targetUrl) {{
-        console.warn('No tile URL found for mosaic date:', yearOrDate);
+      var chosenSrc = targetStatic || targetUrl;
+      if (!chosenSrc) {{
+        console.warn('No mosaic source found for date:', yearOrDate);
         return;
       }}
       if (mosaicTileLayer) {{
-        mosaicTileLayer.setUrl(targetUrl);
+        mosaicTileLayer.setUrl(chosenSrc);
       }} else {{
-        mosaicTileLayer = L.tileLayer(targetUrl, {{ maxZoom: 18, opacity: 0.88 }});
-        if (currentCuratedView === 'mosaic') {{
+        mosaicTileLayer = createRasterOverlay(targetStatic, targetUrl, 0.88);
+        if (mosaicTileLayer && currentCuratedView === 'mosaic') {{
           map.addLayer(mosaicTileLayer);
         }}
       }}
